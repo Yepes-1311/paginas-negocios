@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbería Casa Norte | Página de muestra</title>
+<meta name="description" content="Barbería en Rionegro, Antioquia. Cortes, barba y arreglo clásico. Reserve su turno por WhatsApp.">
+<style>
+@font-face{font-family:"Oswald";src:url("fonts/Oswald.ttf") format("truetype");font-weight:200 700;font-display:swap}
+:root{
+  --negro:#121212;--hueso:#f4f4f1;--gris:#e3e3df;--acero:#6f757c;--rojo:#c4261d;--azul:#1b3d77;--wa:#0f7a45;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --display:"Oswald","Arial Narrow",sans-serif;
+  --cuerpo:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}.galeria>*,.equipo>*,.pasos>*{min-width:0}
+body{font-family:var(--cuerpo);color:var(--negro);background:var(--hueso);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+::selection{background:var(--rojo);color:#fff}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+.aviso{background:#ffe9a8;color:#3d2f00;text-align:center;padding:8px 14px;font-size:13px;font-weight:600}
+.barra{position:sticky;top:0;z-index:20;background:var(--negro);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,40px)}
+.marca{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:4px;border:0;cursor:pointer;transition:transform 150ms var(--ease),background-color 150ms var(--ease)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+@media (hover:hover){.btn:hover{background:#0b6638}}
+.btn:active{transform:scale(.97)}
+.btn.chico{padding:9px 16px;font-size:14px}
+.btn.borde{background:transparent;color:var(--negro);box-shadow:inset 0 0 0 2px var(--negro)}
+@media (hover:hover){.btn.borde:hover{background:var(--negro);color:#fff}}
+.portada{display:grid;grid-template-columns:1.1fr .9fr;min-height:min(640px,86vh)}
+.p-texto{padding:clamp(40px,7vw,88px) clamp(18px,5vw,56px);display:flex;flex-direction:column;justify-content:center}
+.estado{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;margin-bottom:22px}
+.estado i{width:10px;height:10px;border-radius:50%;background:#1a9d58;box-shadow:0 0 0 0 rgba(26,157,88,.5);animation:punto 2.4s ease-out infinite}
+.estado.cerrado i{background:var(--acero);animation:none}
+@keyframes punto{70%{box-shadow:0 0 0 9px rgba(26,157,88,0)}100%{box-shadow:0 0 0 0 rgba(26,157,88,0)}}
+h1{font-size:clamp(46px,8.6vw,104px);font-weight:700;letter-spacing:.01em}
+h1 span{display:block;overflow:hidden}
+h1 span i{display:block;font-style:normal;animation:sube 700ms var(--ease) both}
+h1 span:nth-child(2) i{animation-delay:80ms;color:var(--rojo)}
+@keyframes sube{from{transform:translateY(105%)}to{transform:none}}
+.p-texto p.sub{margin-top:20px;max-width:44ch;font-size:clamp(17px,2.3vw,20px);color:#3a3d40}
+.valoracion{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:15px}
+.estrellas{color:#e0a100;letter-spacing:2px;font-size:19px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.p-suelo{background:
+  conic-gradient(var(--negro) 25%,var(--hueso) 0 50%,var(--negro) 0 75%,var(--hueso) 0) 0 0/88px 88px;
+  position:relative;display:flex;align-items:flex-end;padding:20px}
+.p-suelo .turno{background:var(--hueso);border:3px solid var(--negro);padding:18px 22px;max-width:260px;box-shadow:6px 6px 0 var(--rojo)}
+.turno small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acero);font-weight:700}
+.turno strong{display:block;font-family:var(--display);font-size:46px;line-height:1;margin:4px 0}
+.turno span{font-size:14px;color:#3a3d40}
+@media (max-width:820px){.portada{grid-template-columns:1fr}.p-suelo{min-height:150px;order:2}.p-suelo .turno{display:none}}
+.poste{height:18px;overflow:hidden;position:relative;background:var(--hueso)}
+.poste::before{content:"";position:absolute;inset:0 -200px;background:repeating-linear-gradient(90deg,var(--rojo) 0 24px,#fff 24px 48px,var(--azul) 48px 72px,#fff 72px 96px);transform:skewX(-30deg);animation:gira 8s linear infinite}
+@keyframes gira{to{transform:skewX(-30deg) translateX(-96px)}}
+section{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) clamp(18px,5vw,40px)}
+h2{font-size:clamp(32px,6vw,52px);font-weight:700;margin-bottom:10px}
+.intro{max-width:54ch;color:#3a3d40;font-size:17px}
+.resenas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:3px solid var(--negro)}
+.resena{padding:22px 22px 22px 0}
+.resena+.resena{padding-left:22px;border-left:1px solid var(--gris)}
+.resena p{font-size:17px}
+.resena b{display:block;margin-top:12px;font-size:14px;color:var(--acero);font-weight:600}
+@media (max-width:760px){.resenas{grid-template-columns:1fr}.resena,.resena+.resena{padding:18px 0;border-left:0;border-bottom:1px solid var(--gris)}}
+table{width:100%;border-collapse:collapse;margin-top:28px;max-width:820px}
+th{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:14px;text-align:left;padding:10px 12px;background:var(--negro);color:#fff}
+th:last-child,td:last-child{text-align:right}
+td{padding:18px 12px;border-bottom:1px solid #cfcfca;vertical-align:top}
+td b{font-family:var(--display);font-size:22px;text-transform:uppercase;font-weight:600;display:block}
+td small{color:#4a4e52;font-size:14px}
+td.dur{color:#4a4e52;white-space:nowrap}
+td.pre{font-family:var(--display);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (hover:hover){tbody tr{transition:background-color 150ms var(--ease)}tbody tr:hover{background:var(--gris)}}
+@media (max-width:560px){th:nth-child(2),td.dur{display:none}}
+.nota{margin-top:14px;font-size:13px;color:var(--acero)}
+.oscura{background:var(--negro);color:#fff;max-width:none}
+.oscura .dentro{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) clamp(18px,5vw,40px)}
+.oscura .intro{color:#c9c9c5}
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.foto{aspect-ratio:3/4;background:#1d1d1d;border:1px dashed #5a5f64;display:flex;align-items:flex-end;padding:12px;font-size:13px;color:#b9bbb8}
+.foto.grande{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;min-height:280px}
+@media (max-width:700px){.galeria{grid-template-columns:repeat(2,1fr)}.foto.grande{grid-column:span 2;grid-row:auto;aspect-ratio:auto;min-height:0;height:220px}}
+.equipo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.barbero .ph{aspect-ratio:1;background:var(--gris);border:1px dashed var(--acero);margin-bottom:10px;display:flex;align-items:flex-end;padding:10px;font-size:13px;color:var(--acero)}
+.barbero b{font-family:var(--display);font-size:22px;text-transform:uppercase;font-weight:600}
+.barbero p{font-size:14px;color:#4a4e52}
+@media (max-width:620px){.equipo{grid-template-columns:1fr 1fr 1fr;gap:10px}.barbero b{font-size:17px}}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.pasos div{border-top:3px solid var(--rojo);padding-top:14px}
+.pasos h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.pasos p{color:#3a3d40;font-size:16px}
+@media (max-width:700px){.pasos{grid-template-columns:1fr;gap:20px}}
+.donde{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);margin-top:26px}
+dl{display:grid;gap:18px}
+dt{font-family:var(--display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo);font-weight:600}
+dd{font-size:18px}
+.horas{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:17px}
+.horas .hoy{font-weight:700}
+.mapa{background:var(--gris);min-height:220px;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+@media (max-width:760px){.donde{grid-template-columns:1fr}}
+footer{background:var(--negro);color:#a6a8a5;text-align:center;padding:26px 20px;font-size:13px}
+.fija{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--negro);padding:10px 12px;display:flex;gap:10px;justify-content:center;box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+.fija .btn{flex:1;max-width:340px}
+.fija .btn.llamar{background:transparent;box-shadow:inset 0 0 0 2px #fff;flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Página de muestra: "Barbería Casa Norte", sus reseñas y precios son ficticios y sirven solo de ejemplo.</div>
+
+<header class="barra">
+  <a class="marca" href="#">Casa Norte</a>
+  <a class="btn chico" href="https://wa.me/570000000000?text=Hola%2C%20quisiera%20reservar%20un%20turno." target="_blank" rel="noopener">Reservar</a>
+</header>
+
+<main>
+<div class="portada">
+  <div class="p-texto">
+    <div class="estado" id="estado"><i></i><span id="estadoTxt">Abierto hoy hasta las 8:00 p. m.</span></div>
+    <h1><span><i>Barbería en</i></span><span><i>Rionegro</i></span></h1>
+    <p class="sub">Corte, barba y arreglo clásico. Reserve su turno por WhatsApp y le confirmamos la hora en minutos.</p>
+    <div class="valoracion"><span class="estrellas" aria-hidden="true">★★★★★</span><span><b>4,9</b> en Google · 312 reseñas</span></div>
+    <div class="acciones">
+      <a class="btn" href="https://wa.me/570000000000?text=Hola%2C%20quisiera%20reservar%20un%20turno." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>Reservar por WhatsApp</a>
+      <a class="btn borde" href="#servicios">Ver precios</a>
+    </div>
+  </div>
+  <div class="p-suelo" aria-hidden="true"><div class="turno"><small>Próximo turno libre</small><strong>Hoy 4:30</strong><span>Escríbanos y es suyo</span></div></div>
+</div>
+<div class="poste" aria-hidden="true"></div>
+
+<section id="resenas">
+  <h2>Lo que dicen nuestros clientes</h2>
+  <div class="resenas">
+    <div class="resena"><p>"Puntuales y muy cuidadosos con la barba. Ya no voy a otro sitio."</p><b>Cliente de ejemplo · Google</b></div>
+    <div class="resena"><p>"Reservé por WhatsApp y me respondieron al instante. Cero esperas."</p><b>Cliente de ejemplo · Google</b></div>
+    <div class="resena"><p>"Llevo a mi hijo cada mes. Con paciencia y buen precio."</p><b>Cliente de ejemplo · Google</b></div>
+  </div>
+  <p class="nota">En la página real van reseñas verdaderas de Google del negocio, nunca inventadas.</p>
+</section>
+
+<section id="servicios" style="padding-top:0">
+  <h2>Servicios y precios</h2>
+  <table>
+    <thead><tr><th>Servicio</th><th>Duración</th><th>Precio</th></tr></thead>
+    <tbody>
+      <tr><td><b>Corte clásico</b><small>Tijera y máquina, lavado incluido.</small></td><td class="dur">30 min</td><td class="pre">$25.000</td></tr>
+      <tr><td><b>Corte y barba</b><small>Barba perfilada con toalla caliente.</small></td><td class="dur">50 min</td><td class="pre">$35.000</td></tr>
+      <tr><td><b>Arreglo de barba</b><small>Perfilado, rebajado y aceite.</small></td><td class="dur">20 min</td><td class="pre">$15.000</td></tr>
+      <tr><td><b>Corte niño</b><small>Menores de 12 años.</small></td><td class="dur">25 min</td><td class="pre">$20.000</td></tr>
+    </tbody>
+  </table>
+  <p class="nota">Precios de ejemplo.</p>
+</section>
+
+<div class="oscura" id="trabajos"><div class="dentro">
+  <h2>Trabajos recientes</h2>
+  <p class="intro">Aquí van fotos reales de los cortes del negocio. Es lo que más convence a un cliente nuevo.</p>
+  <div class="galeria">
+    <div class="foto grande">Foto del local</div>
+    <div class="foto">Degradado</div><div class="foto">Barba</div><div class="foto">Clásico</div><div class="foto">Niño</div>
+  </div>
+</div></div>
+
+<section id="equipo">
+  <h2>Su equipo</h2>
+  <div class="equipo">
+    <div class="barbero"><div class="ph">Foto</div><b>Nombre</b><p>Cortes y degradados</p></div>
+    <div class="barbero"><div class="ph">Foto</div><b>Nombre</b><p>Barba y afeitado</p></div>
+    <div class="barbero"><div class="ph">Foto</div><b>Nombre</b><p>Cortes infantiles</p></div>
+  </div>
+</section>
+
+<section id="reservar" style="padding-top:0">
+  <h2>Reservar es fácil</h2>
+  <div class="pasos">
+    <div><h3>Escríbanos</h3><p>Dígale por WhatsApp qué servicio quiere y qué día le queda bien.</p></div>
+    <div><h3>Confirmamos</h3><p>Le respondemos con la hora libre más cercana.</p></div>
+    <div><h3>Venga y relájese</h3><p>Llega a su hora y paga en efectivo o por Nequi.</p></div>
+  </div>
+</section>
+
+<section id="ubicacion" style="padding-top:0">
+  <h2>Dónde estamos</h2>
+  <div class="donde">
+    <dl>
+      <div><dt>Dirección</dt><dd>Dirección de ejemplo, Rionegro, Antioquia</dd></div>
+      <div><dt>Horario</dt><dd><div class="horas" id="horas"><span>Lunes a sábado</span><span>9:00 a. m. a 8:00 p. m.</span><span>Domingos</span><span>9:00 a. m. a 1:00 p. m.</span></div></dd></div>
+    </dl>
+    <div class="mapa"><a class="btn borde" href="https://www.google.com/maps/search/?api=1&query=Rionegro%2C%20Antioquia" target="_blank" rel="noopener">Cómo llegar en Google Maps</a></div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Barbería Casa Norte · Negocio ficticio, página de muestra</footer>
+
+<div class="fija">
+  <a class="btn" href="https://wa.me/570000000000?text=Hola%2C%20quisiera%20reservar%20un%20turno." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>Reservar por WhatsApp</a>
+  <a class="btn llamar" href="tel:+570000000000">Llamar</a>
+</div>
+
+<script>
+(function(){
+  var d=new Date(),dia=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+  var cierra=dia===0?13:20,abre=9;
+  var el=document.getElementById('estado'),t=document.getElementById('estadoTxt');
+  if(h>=abre&&h<cierra){t.textContent='Abierto ahora, hasta las '+(cierra===13?'1:00':'8:00')+' p. m.';}
+  else{el.classList.add('cerrado');t.textContent='Cerrado ahora. Reserve por WhatsApp para mañana.';}
+})();
+</script>
+</body>
+</html>
