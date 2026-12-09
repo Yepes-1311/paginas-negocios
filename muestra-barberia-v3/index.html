@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbería Casa Norte | Página de muestra</title>
+<meta name="description" content="Barbería en Rionegro: cortes clásicos y modernos, y cuidado profesional de la barba. Reserve su turno por WhatsApp.">
+<style>
+@font-face{font-family:"Oswald";src:url("fonts/Oswald.ttf") format("truetype");font-weight:200 700;font-display:swap}
+:root{
+  --tinta:#1a1410;--tinta2:#241b15;--papel:#f3ecdd;--papel2:#e9dfca;
+  --ladrillo:#a23a2a;--azul:#1f3a5f;--laton:#d3a548;--texto:#2a211b;--suave:#5c4d41;
+  --wa:#0f7a45;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --display:"Oswald","Arial Narrow",sans-serif;
+  --cuerpo:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--cuerpo);color:var(--texto);background:var(--papel);line-height:1.6;-webkit-font-smoothing:antialiased;caret-color:var(--ladrillo)}
+::selection{background:var(--ladrillo);color:#fff}
+:focus-visible{outline:3px solid var(--laton);outline-offset:3px;border-radius:4px}
+html{scrollbar-color:var(--ladrillo) var(--tinta)}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;text-wrap:balance}
+p{text-wrap:pretty}
+.aviso{background:#f6e7b4;color:#4d3b00;text-align:center;padding:9px 16px;font-size:13px;font-weight:600}
+
+/* Barra superior */
+.barra{position:sticky;top:0;z-index:20;background:var(--tinta);color:var(--papel);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,40px)}
+.marca{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--papel);text-decoration:none}
+.enlaces{display:flex;gap:28px}
+.enlaces a{color:#d9cdb8;text-decoration:none;font-size:14px;padding:6px 0;text-underline-offset:6px;transition:color 150ms var(--ease-out)}
+@media (hover:hover){.enlaces a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--laton);text-decoration-thickness:2px}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 28px;border-radius:6px;transition:transform 160ms var(--ease-out),background-color 160ms var(--ease-out)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+@media (hover:hover){.btn:hover{background:#0c6638}}
+.btn:active{transform:scale(.97)}
+.btn.corto{padding:10px 18px;font-size:14px}
+.btn.claro{background:transparent;color:var(--papel);box-shadow:inset 0 0 0 2px #6e5f4f}
+@media (hover:hover){.btn.claro:hover{background:#2c231c}}
+
+/* Portada */
+.portada{background:var(--tinta);color:var(--papel);padding:clamp(64px,12vw,130px) clamp(18px,5vw,56px) clamp(56px,9vw,96px)}
+.portada .dentro{max-width:1040px;margin:0 auto}
+.portada h1{font-size:clamp(64px,17vw,190px);letter-spacing:.03em;line-height:.92}
+.portada h1 span{display:block;overflow:hidden}
+.portada h1 span i{display:block;font-style:normal;animation:sube 800ms var(--ease-out) both}
+.portada h1 span:nth-child(2) i{animation-delay:90ms;color:var(--laton)}
+.lugar{margin-top:18px;font-family:var(--display);font-size:clamp(16px,2.6vw,22px);letter-spacing:.18em;text-transform:uppercase;color:#cdbfa6}
+.portada p.texto{margin-top:26px;max-width:46ch;font-size:clamp(17px,2.4vw,20px);color:#dcd0ba}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+@keyframes sube{from{transform:translateY(105%)}to{transform:none}}
+
+/* Poste de barbero: el movimiento principal */
+.poste{height:22px;background:var(--papel2);overflow:hidden;position:relative}
+.poste::before{content:"";position:absolute;top:0;bottom:0;left:-300px;width:calc(100% + 600px);background:repeating-linear-gradient(90deg,var(--ladrillo) 0 28px,var(--papel) 28px 56px,var(--azul) 56px 84px,var(--papel) 84px 112px);transform:skewX(-28deg);animation:gira 9s linear infinite}
+@keyframes gira{to{transform:skewX(-28deg) translateX(-112px)}}
+
+section{max-width:1040px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(18px,5vw,40px)}
+h2{font-size:clamp(34px,6.5vw,56px);margin-bottom:12px;color:var(--tinta)}
+.intro{max-width:56ch;color:var(--suave);font-size:17px}
+
+/* Lista de precios (cartel de barbería) */
+.carta{margin-top:36px;max-width:760px}
+.fila{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 12px;border-bottom:1px solid #cdbfa6;transition:background-color 160ms var(--ease-out)}
+@media (hover:hover){.fila:hover{background:var(--papel2)}}
+.fila h3{font-size:clamp(22px,4vw,28px);color:var(--tinta)}
+.fila .precio{font-family:var(--display);font-size:clamp(22px,4vw,28px);font-weight:600;color:var(--ladrillo);font-variant-numeric:tabular-nums;align-self:start}
+.fila p{grid-column:1/-1;color:var(--suave);font-size:15px}
+.nota{margin-top:16px;font-size:13px;color:var(--suave)}
+
+/* Trabajos */
+.oscura{background:var(--tinta);max-width:none;color:var(--papel)}
+.oscura .dentro{max-width:1040px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(18px,5vw,40px)}
+.oscura h2{color:var(--papel)}
+.oscura .intro{color:#cdbfa6}
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.foto{aspect-ratio:3/4;background:var(--tinta2);border:1px dashed #6e5f4f;border-radius:6px;display:flex;align-items:flex-end;padding:14px;font-size:13px;color:#cdbfa6}
+.foto:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto;min-height:260px}
+@media (max-width:700px){.galeria{grid-template-columns:repeat(2,1fr)}.foto:nth-child(1){grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
+
+/* Cómo reservar */
+.pasos{margin-top:30px;display:grid;gap:22px;max-width:62ch}
+.pasos div{padding-left:18px;border-left:0}
+.pasos h3{font-size:22px;color:var(--tinta);margin-bottom:4px}
+.pasos p{color:var(--suave)}
+
+/* Ubicación */
+.donde{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);margin-top:30px}
+.donde dl{display:grid;gap:18px}
+.donde dt{font-family:var(--display);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ladrillo)}
+.donde dd{font-size:18px}
+.mapa{border-radius:8px;overflow:hidden;min-height:300px;background:var(--papel2)}
+.mapa iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+@media (max-width:760px){.donde{grid-template-columns:1fr}}
+
+footer{background:var(--tinta);color:#b3a48c;text-align:center;padding:30px 20px;font-size:13px}
+
+/* WhatsApp fijo */
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+@media (max-width:700px){.enlaces{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Página de muestra: "Barbería Casa Norte" es un negocio ficticio, creado para mostrar cómo podría verse su página.</div>
+
+<header class="barra">
+  <a class="marca" href="#">Casa Norte</a>
+  <nav class="enlaces" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#reservar">Cómo reservar</a><a href="#ubicacion">Ubicación</a></nav>
+  <a class="btn corto" href="https://wa.me/570000000000?text=Hola%2C%20quisiera%20reservar%20un%20turno." target="_blank" rel="noopener">Reservar turno</a>
+</header>
+
+<main>
+<div class="portada">
+  <div class="dentro">
+    <h1><span><i>Casa</i></span><span><i>Norte</i></span></h1>
+    <p class="lugar">Barbería · Rionegro, Antioquia</p>
+    <p class="texto">Cortes clásicos y modernos, y cuidado profesional de la barba. Reserve su turno por WhatsApp y llegue a la hora acordada.</p>
+    <div class="acciones">
+      <a class="btn" href="https://wa.me/570000000000?text=Hola%2C%20quisiera%20reservar%20un%20turno." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>Reserve su turno por WhatsApp</a>
+      <a class="btn claro" href="#servicios">Ver servicios y precios</a>
+    </div>
+  </div>
+</div>
+<div class="poste" aria-hidden="true"></div>
+
+<section id="servicios">
+  <h2>Servicios y precios</h2>
+  <p class="intro">Atención cuidadosa y personalizada, desde el corte de siempre hasta los estilos más actuales.</p>
+  <div class="carta">
+    <div class="fila"><h3>Corte clásico</h3><span class="precio">$25.000</span><p>Tijera y máquina, con lavado incluido.</p></div>
+    <div class="fila"><h3>Corte + barba</h3><span class="precio">$35.000</span><p>Corte completo y barba perfilada con toalla caliente.</p></div>
+    <div class="fila"><h3>Arreglo de barba</h3><span class="precio">$15.000</span><p>Perfilado, rebajado y aceite para barba.</p></div>
+    <div class="fila"><h3>Corte niño</h3><span class="precio">$20.000</span><p>Para niños menores de 12 años.</p></div>
+  </div>
+  <p class="nota">Precios de ejemplo. En la página real van los precios del negocio.</p>
+</section>
+
+<div class="oscura" id="trabajos"><div class="dentro">
+  <h2>Nuestros trabajos</h2>
+  <p class="intro">Aquí van las fotos reales del local y de los cortes de su negocio.</p>
+  <div class="galeria">
+    <div class="foto">Foto del local (reemplazar por foto real)</div>
+    <div class="foto">Corte clásico</div>
+    <div class="foto">Degradado</div>
+    <div class="foto">Barba</div>
+    <div class="foto">Corte niño</div>
+  </div>
+</div></div>
+
+<section id="reservar">
+  <h2>Cómo reservar</h2>
+  <div class="pasos">
+    <div><h3>Escriba por WhatsApp</h3><p>Indique el servicio que desea y el día que le queda mejor.</p></div>
+    <div><h3>Confirmamos su turno</h3><p>Le respondemos con la hora disponible. Llegue unos minutos antes y evite esperas.</p></div>
+    <div><h3>Pague como prefiera</h3><p>Aceptamos efectivo o Nequi.</p></div>
+  </div>
+</section>
+
+<section id="ubicacion" style="padding-top:0">
+  <h2>Dónde estamos</h2>
+  <div class="donde">
+    <dl>
+      <div><dt>Dirección</dt><dd>Dirección de ejemplo, Rionegro, Antioquia</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a sábado: 9:00 a. m. a 8:00 p. m.<br>Domingos: 9:00 a. m. a 1:00 p. m.</dd></div>
+      <div><dt>Reservas</dt><dd>Por WhatsApp, a cualquier hora</dd></div>
+    </dl>
+    <div class="mapa"><iframe title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rionegro,Antioquia&output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Barbería Casa Norte · Negocio ficticio, página de muestra · Diseñado por Alejandro</footer>
+<a class="btn wa" href="https://wa.me/570000000000?text=Hola%2C%20quisiera%20reservar%20un%20turno." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg>WhatsApp</a>
+</body>
+</html>
